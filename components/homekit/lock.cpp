@@ -1,9 +1,9 @@
 #include <esphome/core/defines.h>
 #ifdef USE_LOCK
 #include "lock.h"
+#include "esphome/core/alloc_helpers.h"
 #include <mbedtls/sha1.h>
 #include <mbedtls/sha256.h>
-
 namespace esphome {
 namespace homekit {
 
