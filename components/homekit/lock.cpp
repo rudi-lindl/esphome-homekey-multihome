@@ -246,9 +246,9 @@ void LockEntity::set_nfc_ctx(pn532::PN532 *ctx) {
   this->nfc_ctx_ = ctx;
   auto trigger = new nfc::NfcOnTagTrigger();
   ctx->register_ontag_trigger(trigger);
-  auto automation = new Automation<std::string, nfc::NfcTag>(trigger);
-  auto action = new LambdaAction<std::string, nfc::NfcTag>(
-      [this](std::string x, nfc::NfcTag tag) -> void { this->on_nfc_target_(); });
+  auto automation = new Automation<std::string, const nfc::NfcTag &>(trigger);
+  auto lambdaaction = new LambdaAction<std::string, const nfc::NfcTag &>(
+      [this](std::string x, const nfc::NfcTag &tag) -> void { this->on_nfc_target_(); });
   automation->add_actions({action});
 }
 
